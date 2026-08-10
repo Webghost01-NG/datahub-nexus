@@ -34,17 +34,20 @@ export default function MetadataExplorer() {
   };
 
   const handleGenerateSyntheticSchema = () => {
+    const randomNum = Math.floor(Math.random() * 900 + 100);
+    const tableName = `raw_ingest.telemetry_${randomNum}`;
     const newId = `table-${Date.now().toString().slice(-4)}`;
+
     const newSchema = {
       id: newId,
-      name: `raw_ingest.telemetry_${Math.floor(Math.random()*900+100)}`,
+      name: tableName,
       database: "Snowflake Enterprise Warehouse",
       owner: "urn:li:corpuser:ai-pipeline",
       entityType: "DATASET",
       healthScore: Math.floor(Math.random() * 12) + 88,
       rowCount: Math.floor(Math.random() * 500000) + 100000,
       piiRiskLevel: "PII_MASKED",
-      urn: `urn:li:dataset:(urn:li:dataPlatform:snowflake,raw_ingest.telemetry_${newId},PROD)`,
+      urn: `urn:li:dataset:(urn:li:dataPlatform:snowflake,${tableName},PROD)`,
       columns: [
         { name: "event_id", type: "UUID", isPrimary: true, pii: false, description: "Unique event identifier" },
         { name: "customer_email", type: "VARCHAR(255)", isPrimary: false, pii: true, mask: "HASH_SHA256", description: "Hashed user email" },
