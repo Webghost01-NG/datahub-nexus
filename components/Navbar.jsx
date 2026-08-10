@@ -1,6 +1,6 @@
 "use client";
 import React from 'react';
-import { Database, ShieldAlert, GitFork, Bot } from 'lucide-react';
+import { Database, ShieldAlert, GitFork, Bot, Sparkles } from 'lucide-react';
 import { motion } from 'framer-motion';
 import Logo from './Logo';
 
@@ -21,18 +21,23 @@ export default function Navbar({ activeTab, setActiveTab }) {
           <div className="flex items-center justify-between w-full sm:w-auto">
             <button 
               onClick={() => setActiveTab('explorer')}
-              className="flex items-center gap-3 text-left cursor-pointer group transition-opacity hover:opacity-90"
+              className="flex items-center gap-3 text-left cursor-pointer group transition-transform hover:scale-[1.01]"
               title="Return to Home"
             >
-              <div className="p-2 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center shadow-sm group-hover:border-blue-400 transition-colors">
-                <Logo className="w-5 h-5 sm:w-6 sm:h-6" />
+              <div className="p-2.5 rounded-2xl bg-gradient-to-br from-blue-50 via-blue-100/60 to-blue-50 border border-blue-200/80 flex items-center justify-center shadow-sm group-hover:border-blue-500 group-hover:shadow-md transition-all">
+                <Logo className="w-6 h-6 sm:w-7 sm:h-7" />
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="font-bold text-slate-900 tracking-tight text-sm sm:text-base group-hover:text-blue-700 transition-colors">DataHub Nexus AI</span>
-                  <span className="px-1.5 py-0.5 rounded text-[9px] font-mono powder-badge font-bold">v1.0</span>
+                  <span className="font-extrabold text-slate-900 tracking-tight text-base sm:text-lg group-hover:text-blue-700 transition-colors">
+                    DataHub Nexus <span className="text-blue-600">AI</span>
+                  </span>
+                  <span className="px-2 py-0.5 rounded-full text-[9px] font-mono powder-badge font-bold flex items-center gap-1">
+                    <Sparkles className="w-2.5 h-2.5 text-blue-600" />
+                    v1.0
+                  </span>
                 </div>
-                <p className="text-[10px] sm:text-[11px] text-slate-500 font-mono">Metadata Engine for AI Agents</p>
+                <p className="text-[10px] sm:text-[11px] text-slate-500 font-mono font-medium">Metadata Engine for AI Agents</p>
               </div>
             </button>
 
@@ -71,7 +76,7 @@ export default function Navbar({ activeTab, setActiveTab }) {
 
           {/* Desktop Status Badge */}
           <div className="hidden sm:flex items-center gap-2 font-mono text-xs text-slate-600 font-semibold">
-            <span className="w-2.5 h-2.5 rounded-full bg-blue-600 animate-pulse"></span>
+            <span className="w-2.5 h-2.5 rounded-full bg-blue-600 animate-pulse shadow-[0_0_8px_#3B82F6]"></span>
             <span>DataHub GMS Active</span>
           </div>
 
