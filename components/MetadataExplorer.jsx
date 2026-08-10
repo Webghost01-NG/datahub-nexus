@@ -70,27 +70,27 @@ export default function MetadataExplorer() {
     <div className="space-y-6">
       
       {/* Banner */}
-      <div className="theme-card p-5 sm:p-6 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+      <div className="theme-card p-5 sm:p-6 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 bg-gradient-to-r from-[#0E1A33] via-[#112247] to-[#0A1224] border-blue-500/30">
         <div className="space-y-2 max-w-3xl">
-          <span className="px-2.5 py-1 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 text-xs font-mono font-bold uppercase inline-flex items-center gap-1.5">
-            <Database className="w-3.5 h-3.5" />
+          <span className="px-2.5 py-1 rounded powder-badge text-xs font-mono font-bold uppercase inline-flex items-center gap-1.5">
+            <Database className="w-3.5 h-3.5 text-blue-300" />
             DataHub Enterprise Metadata Intelligence
           </span>
           <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
             Schema Context & Health Gateway
           </h2>
-          <p className="text-xs text-slate-400 leading-relaxed">
-            Evaluates real-time schema completeness, privacy annotations, and mathematical health score <span className="font-mono text-emerald-400 font-bold">H(S)</span> to ensure AI agents query verified data assets.
+          <p className="text-xs text-blue-200/80 leading-relaxed">
+            Evaluates real-time schema completeness, privacy annotations, and mathematical health score <span className="font-mono text-blue-300 font-bold">H(S)</span> to ensure AI agents query verified data assets.
           </p>
         </div>
 
         <motion.button
-          whileHover={{ scale: 1.03 }}
-          whileTap={{ scale: 0.97 }}
+          whileHover={{ scale: 1.05 }}
+          whileTap={{ scale: 0.95 }}
           onClick={handleGenerateSyntheticSchema}
-          className="py-2.5 px-4 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-semibold text-xs transition-all shadow-md flex items-center gap-2 cursor-pointer shrink-0"
+          className="py-2.5 px-4 rounded-lg royal-btn text-white font-semibold text-xs transition-all shadow-md flex items-center gap-2 cursor-pointer shrink-0"
         >
-          <Sparkles className="w-4 h-4 fill-slate-950" />
+          <Sparkles className="w-4 h-4 fill-white" />
           <span>Ingest Synthetic Schema</span>
         </motion.button>
       </div>
@@ -101,20 +101,20 @@ export default function MetadataExplorer() {
         {/* Dataset Table List */}
         <div className="lg:col-span-2 space-y-4">
           <div className="flex items-center justify-between">
-            <h3 className="text-xs font-mono font-bold text-slate-300 uppercase tracking-wider flex items-center gap-2">
-              <Server className="w-4 h-4 text-emerald-400" />
+            <h3 className="text-xs font-mono font-bold text-blue-200 uppercase tracking-wider flex items-center gap-2">
+              <Server className="w-4 h-4 text-blue-400" />
               INGESTED ENTITIES ({filteredSchemas.length})
             </h3>
             
             <div className="w-full sm:w-56">
               <div className="relative">
-                <Search className="w-3.5 h-3.5 text-slate-500 absolute left-3 top-2.5" />
+                <Search className="w-3.5 h-3.5 text-blue-400 absolute left-3 top-2.5" />
                 <input
                   type="text"
                   value={searchFilter}
                   onChange={(e) => setSearchFilter(e.target.value)}
                   placeholder="Filter entities..."
-                  className="w-full pl-8 pr-3 py-1.5 rounded-lg bg-[#0D121D] border border-[#242E42] text-xs font-mono text-white focus:outline-none focus:border-emerald-500"
+                  className="w-full pl-8 pr-3 py-1.5 rounded-lg glass-input text-xs font-mono text-white"
                 />
               </div>
             </div>
@@ -125,35 +125,35 @@ export default function MetadataExplorer() {
               {filteredSchemas.map((schema, index) => (
                 <motion.div
                   key={schema.id}
-                  initial={{ opacity: 0, y: 15 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.3, delay: index * 0.05 }}
-                  whileHover={{ scale: 1.01 }}
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.35, delay: index * 0.08 }}
+                  whileHover={{ scale: 1.01, x: 4 }}
                   whileTap={{ scale: 0.99 }}
                   onClick={() => setSelectedSchema(schema)}
                   className={`theme-card p-4 sm:p-5 cursor-pointer theme-card-hover ${
-                    selectedSchema?.id === schema.id ? 'border-emerald-500 bg-[#151C2C]' : ''
+                    selectedSchema?.id === schema.id ? 'border-blue-500 bg-[#13203A] shadow-lg shadow-blue-500/20' : ''
                   }`}
                 >
                   <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4">
                     <div className="space-y-1 min-w-0">
                       <div className="flex items-center gap-2">
                         <span className="font-mono font-bold text-sm sm:text-base text-white">{schema.name}</span>
-                        <span className="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[10px] font-mono">{schema.entityType}</span>
+                        <span className="px-2 py-0.5 rounded bg-blue-950 text-blue-200 text-[10px] font-mono border border-blue-800/80">{schema.entityType}</span>
                       </div>
-                      <p className="text-xs text-slate-400 font-mono">{schema.database}</p>
-                      <p className="text-[10px] text-slate-500 font-mono truncate max-w-md">{schema.urn}</p>
+                      <p className="text-xs text-blue-200/70 font-mono">{schema.database}</p>
+                      <p className="text-[10px] text-blue-300/60 font-mono truncate max-w-md">{schema.urn}</p>
                     </div>
 
                     <div className="flex items-center gap-4 font-mono text-xs shrink-0">
                       <div className="text-right">
-                        <span className="text-[10px] text-slate-400 block uppercase">HEALTH H(S)</span>
-                        <span className="text-emerald-400 font-bold text-sm sm:text-base">{schema.healthScore}%</span>
+                        <span className="text-[10px] text-blue-300/70 block uppercase font-bold">HEALTH H(S)</span>
+                        <span className="text-blue-300 font-bold text-sm sm:text-base">{schema.healthScore}%</span>
                       </div>
 
                       <div className="text-right">
-                        <span className="text-[10px] text-slate-400 block uppercase">ROW COUNT</span>
-                        <span className="text-slate-200 font-bold text-xs">{schema.rowCount.toLocaleString()}</span>
+                        <span className="text-[10px] text-blue-300/70 block uppercase font-bold">ROW COUNT</span>
+                        <span className="text-white font-bold text-xs">{schema.rowCount.toLocaleString()}</span>
                       </div>
                     </div>
                   </div>
@@ -166,48 +166,56 @@ export default function MetadataExplorer() {
         {/* Schema Inspector */}
         {selectedSchema && (
           <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            className="theme-card p-5 space-y-4 font-mono text-xs"
+            key={selectedSchema.id}
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.3 }}
+            className="theme-card p-5 space-y-4 font-mono text-xs border-blue-500/30"
           >
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+            <div className="flex items-center justify-between border-b border-blue-900/60 pb-3">
               <div>
                 <h4 className="font-bold text-white text-sm">{selectedSchema.name}</h4>
-                <p className="text-slate-400 text-[10px]">{selectedSchema.owner}</p>
+                <p className="text-blue-300/70 text-[10px]">{selectedSchema.owner}</p>
               </div>
               <motion.button
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
+                whileHover={{ scale: 1.08 }}
+                whileTap={{ scale: 0.92 }}
                 onClick={() => handleCopyJson(selectedSchema)}
-                className="py-1 px-2.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] transition-all flex items-center gap-1 cursor-pointer"
+                className="py-1 px-2.5 rounded bg-blue-900/40 hover:bg-blue-800/60 text-blue-200 border border-blue-500/30 text-[11px] transition-all flex items-center gap-1 cursor-pointer font-bold"
               >
-                {copiedText ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
+                {copiedText ? <Check className="w-3 h-3 text-blue-300" /> : <Copy className="w-3 h-3" />}
                 <span>{copiedText || "Copy JSON"}</span>
               </motion.button>
             </div>
 
             <div className="space-y-2">
-              <span className="text-[10px] text-slate-400 font-bold uppercase block">COLUMN PRIVACY ANNOTATIONS</span>
+              <span className="text-[10px] text-blue-300 font-bold uppercase block">COLUMN PRIVACY ANNOTATIONS</span>
               <div className="space-y-2 max-h-96 overflow-y-auto pr-1">
                 {selectedSchema.columns.map((col, i) => (
-                  <div key={i} className="p-3 rounded-lg bg-[#0D121D] border border-slate-800/80 space-y-1">
+                  <motion.div 
+                    key={i} 
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: i * 0.05 }}
+                    className="p-3 rounded-lg bg-[#081020] border border-blue-900/60 space-y-1"
+                  >
                     <div className="flex items-center justify-between">
-                      <span className="font-bold text-emerald-400">{col.name}</span>
+                      <span className="font-bold text-blue-300">{col.name}</span>
                       <span className="text-[10px] text-slate-400">{col.type}</span>
                     </div>
                     <div className="flex items-center justify-between text-[10px]">
-                      <span className="text-slate-400">{col.description}</span>
+                      <span className="text-slate-300">{col.description}</span>
                       {col.pii ? (
-                        <span className="text-amber-400 font-bold flex items-center gap-1">
-                          <ShieldAlert className="w-3 h-3" /> PII ({col.mask})
+                        <span className="text-amber-300 font-bold flex items-center gap-1">
+                          <ShieldAlert className="w-3 h-3 text-amber-400" /> PII ({col.mask})
                         </span>
                       ) : (
-                        <span className="text-emerald-400 font-bold flex items-center gap-1">
-                          <ShieldCheck className="w-3 h-3" /> SAFE
+                        <span className="text-blue-300 font-bold flex items-center gap-1">
+                          <ShieldCheck className="w-3 h-3 text-blue-300" /> SAFE
                         </span>
                       )}
                     </div>
-                  </div>
+                  </motion.div>
                 ))}
               </div>
             </div>
@@ -217,13 +225,13 @@ export default function MetadataExplorer() {
       </div>
 
       {/* Live DataHub MCP Event Telemetry Log Stream */}
-      <div className="theme-card p-5 space-y-3 font-mono text-xs">
-        <div className="flex items-center justify-between border-b border-slate-800 pb-2.5">
+      <div className="theme-card p-5 space-y-3 font-mono text-xs border-blue-500/30">
+        <div className="flex items-center justify-between border-b border-blue-900/60 pb-2.5">
           <div className="flex items-center gap-2">
-            <Terminal className="w-4 h-4 text-emerald-400" />
+            <Terminal className="w-4 h-4 text-blue-400" />
             <span className="font-bold text-white uppercase">DATAHUB METADATA CHANGE PROPOSAL (MCP) EVENT TELEMETRY</span>
           </div>
-          <span className="text-[10px] text-slate-500">DataHub GMS Active</span>
+          <span className="text-[10px] text-blue-300/70">DataHub GMS Active</span>
         </div>
 
         <div className="space-y-1.5 max-h-40 overflow-y-auto">
@@ -232,14 +240,14 @@ export default function MetadataExplorer() {
               key={idx} 
               initial={{ opacity: 0, x: -10 }}
               animate={{ opacity: 1, x: 0 }}
-              className="p-2 rounded bg-[#0D121D] border border-slate-800/60 flex items-center justify-between text-[11px]"
+              className="p-2 rounded bg-[#081020] border border-blue-900/50 flex items-center justify-between text-[11px]"
             >
               <div className="flex items-center gap-2 min-w-0">
-                <span className="text-[10px] text-slate-500">[{evt.time}]</span>
-                <span className="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 text-[10px] font-bold">{evt.type}</span>
-                <span className="text-slate-300 truncate max-w-md">{evt.urn}</span>
+                <span className="text-[10px] text-slate-400">[{evt.time}]</span>
+                <span className="px-1.5 py-0.5 rounded bg-blue-950 text-blue-300 text-[10px] font-bold border border-blue-800">{evt.type}</span>
+                <span className="text-slate-200 truncate max-w-md">{evt.urn}</span>
               </div>
-              <span className="text-emerald-400 font-bold shrink-0">{evt.status}</span>
+              <span className="text-blue-300 font-bold shrink-0">{evt.status}</span>
             </motion.div>
           ))}
         </div>
