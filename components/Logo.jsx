@@ -23,15 +23,15 @@ export default function Logo({ className = "w-6 h-6" }) {
         <path
           d="M20 9L30 14.5V25.5L20 31L10 25.5V14.5L20 9Z"
           fill="#3B82F6"
-          fillOpacity="0.2"
-          stroke="#93C5FD"
+          fillOpacity="0.15"
+          stroke="#60A5FA"
           strokeWidth="1.5"
         />
       </motion.svg>
       <motion.div 
         animate={{ scale: [1, 1.3, 1] }}
         transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute w-2 h-2 rounded-full bg-[#93C5FD] shadow-[0_0_10px_#93C5FD]"
+        className="absolute w-2 h-2 rounded-full bg-[#2563EB] shadow-[0_0_8px_#3B82F6]"
       />
     </div>
   );

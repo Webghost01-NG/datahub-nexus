@@ -13,33 +13,33 @@ export default function Navbar({ activeTab, setActiveTab }) {
   ];
 
   return (
-    <header className="border-b border-[#1E2E4A] bg-[#0A1224]/95 backdrop-blur-md sticky top-0 z-50">
+    <header className="border-b border-slate-200 bg-white/95 backdrop-blur-md sticky top-0 z-50 shadow-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col sm:flex-row items-center justify-between py-3 sm:h-16 gap-3 sm:gap-0">
           
           {/* Royal Blue Logo Brand */}
           <div className="flex items-center justify-between w-full sm:w-auto">
             <div className="flex items-center gap-3">
-              <div className="p-2 rounded-xl bg-blue-600/15 border border-blue-500/40 flex items-center justify-center shadow-lg shadow-blue-600/20">
+              <div className="p-2 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center shadow-sm">
                 <Logo className="w-5 h-5 sm:w-6 sm:h-6" />
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="font-bold text-white tracking-tight text-sm sm:text-base">DataHub Nexus AI</span>
+                  <span className="font-bold text-slate-900 tracking-tight text-sm sm:text-base">DataHub Nexus AI</span>
                   <span className="px-1.5 py-0.5 rounded text-[9px] font-mono powder-badge font-bold">v1.0</span>
                 </div>
-                <p className="text-[10px] sm:text-[11px] text-blue-200/70 font-mono">Metadata Context Engine for AI Agents</p>
+                <p className="text-[10px] sm:text-[11px] text-slate-500 font-mono">Metadata Engine for AI Agents</p>
               </div>
             </div>
 
-            <div className="flex sm:hidden items-center gap-1.5 font-mono text-[10px] text-blue-300">
-              <span className="w-2 h-2 rounded-full bg-blue-400 animate-pulse"></span>
+            <div className="flex sm:hidden items-center gap-1.5 font-mono text-[10px] text-blue-600 font-bold">
+              <span className="w-2 h-2 rounded-full bg-blue-600 animate-pulse"></span>
               <span>GMS Active</span>
             </div>
           </div>
 
           {/* Mobile & Desktop Motion Tabs */}
-          <nav className="flex items-center gap-1 bg-[#091122] p-1.5 rounded-xl border border-[#1E2E4A] w-full sm:w-auto overflow-x-auto scrollbar-none relative">
+          <nav className="flex items-center gap-1 bg-slate-100 p-1.5 rounded-xl border border-slate-200 w-full sm:w-auto overflow-x-auto scrollbar-none relative">
             {navItems.map((item) => {
               const Icon = item.icon;
               const isActive = activeTab === item.id;
@@ -48,7 +48,7 @@ export default function Navbar({ activeTab, setActiveTab }) {
                   key={item.id}
                   onClick={() => setActiveTab(item.id)}
                   className={`relative flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 z-10 ${
-                    isActive ? 'text-white font-bold' : 'text-slate-400 hover:text-slate-200'
+                    isActive ? 'text-white font-bold' : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
                   {isActive && (
@@ -66,8 +66,8 @@ export default function Navbar({ activeTab, setActiveTab }) {
           </nav>
 
           {/* Desktop Status Badge */}
-          <div className="hidden sm:flex items-center gap-2 font-mono text-xs text-blue-200/80">
-            <span className="w-2.5 h-2.5 rounded-full bg-blue-400 animate-pulse shadow-[0_0_8px_#60A5FA]"></span>
+          <div className="hidden sm:flex items-center gap-2 font-mono text-xs text-slate-600 font-semibold">
+            <span className="w-2.5 h-2.5 rounded-full bg-blue-600 animate-pulse"></span>
             <span>DataHub GMS Active</span>
           </div>
 
