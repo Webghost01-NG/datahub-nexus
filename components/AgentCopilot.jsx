@@ -30,12 +30,12 @@ export default function AgentCopilot() {
   }, [messages, isTyping]);
 
   const handleSendMessage = (customQuery = null) => {
-    const query = customQuery || inputValue;
-    if (!query.trim()) return;
+    const query = typeof customQuery === 'string' ? customQuery : inputValue;
+    if (!query || typeof query !== 'string' || !query.trim()) return;
 
     const userMsg = { sender: "user", text: query, time: new Date().toLocaleTimeString() };
     setMessages(prev => [...prev, userMsg]);
-    if (!customQuery) setInputValue("");
+    if (typeof customQuery !== 'string') setInputValue("");
     setIsTyping(true);
 
     setTimeout(() => {
