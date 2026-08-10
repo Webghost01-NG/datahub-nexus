@@ -1,6 +1,6 @@
 "use client";
 import React, { useState, useEffect } from 'react';
-import { GitFork, ArrowRight, ShieldCheck, Database, Server, Cpu, CheckCircle2, RefreshCw } from 'lucide-react';
+import { GitFork, ArrowRight, ArrowDown, CheckCircle2 } from 'lucide-react';
 
 export default function DataLineageGraph() {
   const [nodes, setNodes] = useState([]);
@@ -18,7 +18,7 @@ export default function DataLineageGraph() {
           { id: "node-4", name: "Autonomous AI Copilot Agent", type: "CONSUMER_AGENT", layer: "LLM Execution Layer", platform: "LangChain / LlamaIndex", status: "VERIFIED_SAFE", urn: "urn:li:dataPlatform:ai_agent", desc: "Production AI Agent consuming sanitized, context-aware metadata." }
         ];
         setNodes(pipelineNodes);
-        setSelectedNode(pipelineNodes[2]); // Default to DataHub GMS
+        setSelectedNode(pipelineNodes[2]);
         setLoading(false);
       });
   }, []);
@@ -27,7 +27,7 @@ export default function DataLineageGraph() {
     <div className="space-y-6">
       
       {/* Header Info Banner */}
-      <div className="theme-card p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div className="theme-card p-5 sm:p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div className="space-y-2">
           <div className="flex items-center gap-2">
             <span className="px-2.5 py-1 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 text-xs font-mono font-bold uppercase flex items-center gap-1.5">
@@ -35,27 +35,27 @@ export default function DataLineageGraph() {
               Cryptographic Data Provenance
             </span>
           </div>
-          <h2 className="text-2xl font-bold text-white tracking-tight">End-to-End Data Lineage Graph</h2>
+          <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">End-to-End Data Lineage Graph</h2>
           <p className="text-xs text-slate-400">
-            Visualizes data flow from primary database storage $\rightarrow$ DataHub GMS Engine $\rightarrow$ Consuming AI Agents to prevent hallucinated queries.
+            Visualizes data flow from primary storage $\rightarrow$ DataHub GMS Engine $\rightarrow$ Consuming AI Agents.
           </p>
         </div>
 
-        <div className="flex items-center gap-3 shrink-0 font-mono text-xs text-emerald-400 bg-[#0D121D] px-3.5 py-2 rounded-lg border border-slate-800">
+        <div className="flex items-center gap-2 font-mono text-xs text-emerald-400 bg-[#0D121D] px-3 py-2 rounded-lg border border-slate-800 shrink-0">
           <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-          <span>4 Lineage Hop Trace Verified</span>
+          <span>4 Lineage Hops Verified</span>
         </div>
       </div>
 
       {/* Interactive Visual Graph Canvas */}
-      <div className="theme-card p-8 space-y-8">
+      <div className="theme-card p-5 sm:p-8 space-y-6 sm:space-y-8">
         
-        <div className="text-xs font-mono font-bold text-slate-400 uppercase tracking-wider">
-          LIVE PIPELINE TRAJECTORY (CLICK ANY NODE TO INSPECT METADATA ASPECT)
+        <div className="text-[11px] sm:text-xs font-mono font-bold text-slate-400 uppercase tracking-wider">
+          LIVE PIPELINE TRAJECTORY (TAP NODE TO INSPECT)
         </div>
 
         {/* Node Pipeline Flow */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-4 items-center">
+        <div className="flex flex-col md:flex-row md:grid md:grid-cols-4 gap-4 items-center">
           {nodes.map((node, index) => {
             const isSelected = selectedNode?.id === node.id;
             return (
@@ -63,13 +63,13 @@ export default function DataLineageGraph() {
                 {/* Node Card */}
                 <div
                   onClick={() => setSelectedNode(node)}
-                  className={`p-5 rounded-xl cursor-pointer transition-all border ${
+                  className={`w-full p-4 sm:p-5 rounded-xl cursor-pointer transition-all border ${
                     isSelected
                       ? 'bg-[#151C2C] border-emerald-500 shadow-lg shadow-emerald-500/10'
                       : 'bg-[#0D121D] border-slate-800 hover:border-slate-700'
                   }`}
                 >
-                  <div className="space-y-3">
+                  <div className="space-y-2.5">
                     <div className="flex items-center justify-between">
                       <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">
                         STEP {index + 1}
@@ -78,8 +78,8 @@ export default function DataLineageGraph() {
                     </div>
 
                     <div className="space-y-1">
-                      <h4 className="font-bold text-sm text-white">{node.name}</h4>
-                      <p className="text-[11px] text-slate-400 font-mono">{node.layer}</p>
+                      <h4 className="font-bold text-xs sm:text-sm text-white">{node.name}</h4>
+                      <p className="text-[10px] sm:text-[11px] text-slate-400 font-mono">{node.layer}</p>
                     </div>
 
                     <div className="pt-2 border-t border-slate-800/80 flex items-center justify-between text-[10px] font-mono text-slate-400">
@@ -91,9 +91,14 @@ export default function DataLineageGraph() {
 
                 {/* Arrow connector between nodes */}
                 {index < nodes.length - 1 && (
-                  <div className="hidden md:flex justify-center text-slate-600">
-                    <ArrowRight className="w-5 h-5 text-emerald-500/60 animate-pulse" />
-                  </div>
+                  <>
+                    <div className="flex md:hidden justify-center my-1 text-emerald-500/60">
+                      <ArrowDown className="w-5 h-5 animate-pulse" />
+                    </div>
+                    <div className="hidden md:flex justify-center text-emerald-500/60">
+                      <ArrowRight className="w-5 h-5 animate-pulse" />
+                    </div>
+                  </>
                 )}
               </React.Fragment>
             );
@@ -104,24 +109,24 @@ export default function DataLineageGraph() {
 
       {/* Selected Node Inspector Drawer */}
       {selectedNode && (
-        <div className="theme-card p-6 space-y-4 font-mono text-xs">
+        <div className="theme-card p-5 sm:p-6 space-y-4 font-mono text-xs">
           <div className="flex items-center justify-between border-b border-slate-800 pb-3">
             <div>
               <span className="text-[10px] text-emerald-400 font-bold uppercase">SELECTED NODE ASPECT INSPECTOR</span>
-              <h3 className="text-base font-bold text-white">{selectedNode.name}</h3>
+              <h3 className="text-sm sm:text-base font-bold text-white">{selectedNode.name}</h3>
             </div>
-            <span className="px-2.5 py-1 rounded bg-slate-800 text-slate-300 text-[11px]">{selectedNode.type}</span>
+            <span className="px-2 py-1 rounded bg-slate-800 text-slate-300 text-[10px] sm:text-[11px]">{selectedNode.type}</span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-            <div className="p-4 rounded-lg bg-[#0D121D] border border-slate-800 space-y-2">
+            <div className="p-3.5 sm:p-4 rounded-lg bg-[#0D121D] border border-slate-800 space-y-1.5">
               <span className="text-[10px] text-slate-500 uppercase font-bold block">DATAHUB GMS URN ASPECT</span>
-              <p className="text-emerald-400 font-bold break-all">{selectedNode.urn}</p>
+              <p className="text-emerald-400 font-bold break-all text-[11px]">{selectedNode.urn}</p>
             </div>
 
-            <div className="p-4 rounded-lg bg-[#0D121D] border border-slate-800 space-y-2">
+            <div className="p-3.5 sm:p-4 rounded-lg bg-[#0D121D] border border-slate-800 space-y-1.5">
               <span className="text-[10px] text-slate-500 uppercase font-bold block">GOVERNANCE DESCRIPTION</span>
-              <p className="text-slate-300">{selectedNode.desc}</p>
+              <p className="text-slate-300 text-[11px]">{selectedNode.desc}</p>
             </div>
           </div>
         </div>
