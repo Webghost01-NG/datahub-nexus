@@ -1,6 +1,7 @@
 "use client";
 import React, { useState, useEffect } from 'react';
 import { Database, ShieldCheck, ShieldAlert, Check, Copy, Search, Server, Terminal, Sparkles } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
 
 export default function MetadataExplorer() {
   const [schemas, setSchemas] = useState([]);
@@ -69,13 +70,13 @@ export default function MetadataExplorer() {
     <div className="space-y-6">
       
       {/* Banner */}
-      <div className="theme-card p-6 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+      <div className="theme-card p-5 sm:p-6 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
         <div className="space-y-2 max-w-3xl">
           <span className="px-2.5 py-1 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 text-xs font-mono font-bold uppercase inline-flex items-center gap-1.5">
             <Database className="w-3.5 h-3.5" />
             DataHub Enterprise Metadata Intelligence
           </span>
-          <h2 className="text-2xl font-bold text-white tracking-tight">
+          <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
             Schema Context & Health Gateway
           </h2>
           <p className="text-xs text-slate-400 leading-relaxed">
@@ -83,13 +84,15 @@ export default function MetadataExplorer() {
           </p>
         </div>
 
-        <button
+        <motion.button
+          whileHover={{ scale: 1.03 }}
+          whileTap={{ scale: 0.97 }}
           onClick={handleGenerateSyntheticSchema}
           className="py-2.5 px-4 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-semibold text-xs transition-all shadow-md flex items-center gap-2 cursor-pointer shrink-0"
         >
           <Sparkles className="w-4 h-4 fill-slate-950" />
           <span>Ingest Synthetic Schema</span>
-        </button>
+        </motion.button>
       </div>
 
       {/* Grid */}
@@ -118,56 +121,69 @@ export default function MetadataExplorer() {
           </div>
 
           <div className="grid grid-cols-1 gap-3">
-            {filteredSchemas.map((schema) => (
-              <div
-                key={schema.id}
-                onClick={() => setSelectedSchema(schema)}
-                className={`theme-card p-5 cursor-pointer theme-card-hover ${
-                  selectedSchema?.id === schema.id ? 'border-emerald-500 bg-[#151C2C]' : ''
-                }`}
-              >
-                <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                  <div className="space-y-1 min-w-0">
-                    <div className="flex items-center gap-2">
-                      <span className="font-mono font-bold text-base text-white">{schema.name}</span>
-                      <span className="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[10px] font-mono">{schema.entityType}</span>
+            <AnimatePresence>
+              {filteredSchemas.map((schema, index) => (
+                <motion.div
+                  key={schema.id}
+                  initial={{ opacity: 0, y: 15 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.3, delay: index * 0.05 }}
+                  whileHover={{ scale: 1.01 }}
+                  whileTap={{ scale: 0.99 }}
+                  onClick={() => setSelectedSchema(schema)}
+                  className={`theme-card p-4 sm:p-5 cursor-pointer theme-card-hover ${
+                    selectedSchema?.id === schema.id ? 'border-emerald-500 bg-[#151C2C]' : ''
+                  }`}
+                >
+                  <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4">
+                    <div className="space-y-1 min-w-0">
+                      <div className="flex items-center gap-2">
+                        <span className="font-mono font-bold text-sm sm:text-base text-white">{schema.name}</span>
+                        <span className="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[10px] font-mono">{schema.entityType}</span>
+                      </div>
+                      <p className="text-xs text-slate-400 font-mono">{schema.database}</p>
+                      <p className="text-[10px] text-slate-500 font-mono truncate max-w-md">{schema.urn}</p>
                     </div>
-                    <p className="text-xs text-slate-400 font-mono">{schema.database}</p>
-                    <p className="text-[10px] text-slate-500 font-mono truncate max-w-md">{schema.urn}</p>
-                  </div>
 
-                  <div className="flex items-center gap-4 font-mono text-xs shrink-0">
-                    <div className="text-right">
-                      <span className="text-[10px] text-slate-400 block uppercase">HEALTH H(S)</span>
-                      <span className="text-emerald-400 font-bold text-base">{schema.healthScore}%</span>
-                    </div>
+                    <div className="flex items-center gap-4 font-mono text-xs shrink-0">
+                      <div className="text-right">
+                        <span className="text-[10px] text-slate-400 block uppercase">HEALTH H(S)</span>
+                        <span className="text-emerald-400 font-bold text-sm sm:text-base">{schema.healthScore}%</span>
+                      </div>
 
-                    <div className="text-right">
-                      <span className="text-[10px] text-slate-400 block uppercase">ROW COUNT</span>
-                      <span className="text-slate-200 font-bold text-xs">{schema.rowCount.toLocaleString()}</span>
+                      <div className="text-right">
+                        <span className="text-[10px] text-slate-400 block uppercase">ROW COUNT</span>
+                        <span className="text-slate-200 font-bold text-xs">{schema.rowCount.toLocaleString()}</span>
+                      </div>
                     </div>
                   </div>
-                </div>
-              </div>
-            ))}
+                </motion.div>
+              ))}
+            </AnimatePresence>
           </div>
         </div>
 
         {/* Schema Inspector */}
         {selectedSchema && (
-          <div className="theme-card p-5 space-y-4 font-mono text-xs">
+          <motion.div
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            className="theme-card p-5 space-y-4 font-mono text-xs"
+          >
             <div className="flex items-center justify-between border-b border-slate-800 pb-3">
               <div>
                 <h4 className="font-bold text-white text-sm">{selectedSchema.name}</h4>
                 <p className="text-slate-400 text-[10px]">{selectedSchema.owner}</p>
               </div>
-              <button
+              <motion.button
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
                 onClick={() => handleCopyJson(selectedSchema)}
                 className="py-1 px-2.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] transition-all flex items-center gap-1 cursor-pointer"
               >
                 {copiedText ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
                 <span>{copiedText || "Copy JSON"}</span>
-              </button>
+              </motion.button>
             </div>
 
             <div className="space-y-2">
@@ -195,7 +211,7 @@ export default function MetadataExplorer() {
                 ))}
               </div>
             </div>
-          </div>
+          </motion.div>
         )}
 
       </div>
@@ -212,14 +228,19 @@ export default function MetadataExplorer() {
 
         <div className="space-y-1.5 max-h-40 overflow-y-auto">
           {mcpEvents.map((evt, idx) => (
-            <div key={idx} className="p-2 rounded bg-[#0D121D] border border-slate-800/60 flex items-center justify-between text-[11px]">
+            <motion.div 
+              key={idx} 
+              initial={{ opacity: 0, x: -10 }}
+              animate={{ opacity: 1, x: 0 }}
+              className="p-2 rounded bg-[#0D121D] border border-slate-800/60 flex items-center justify-between text-[11px]"
+            >
               <div className="flex items-center gap-2 min-w-0">
                 <span className="text-[10px] text-slate-500">[{evt.time}]</span>
                 <span className="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 text-[10px] font-bold">{evt.type}</span>
                 <span className="text-slate-300 truncate max-w-md">{evt.urn}</span>
               </div>
               <span className="text-emerald-400 font-bold shrink-0">{evt.status}</span>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>
