@@ -1,87 +1,63 @@
 "use client";
 import React from 'react';
-import { Database, ShieldCheck, Cpu, Terminal, Layers } from 'lucide-react';
+import { Database, ShieldAlert, GitFork, Bot, Server } from 'lucide-react';
 
 export default function Navbar({ activeTab, setActiveTab }) {
+  const navItems = [
+    { id: 'explorer', label: 'Metadata Explorer', icon: Database },
+    { id: 'pii', label: 'PII Security Scanner', icon: ShieldAlert },
+    { id: 'lineage', label: 'Lineage Graph', icon: GitFork },
+    { id: 'copilot', label: 'AI Governance Copilot', icon: Bot },
+  ];
+
   return (
-    <header className="sticky top-0 z-50 bg-[#090d16]/80 backdrop-blur-xl border-b border-sky-500/20 px-4 sm:px-8 py-4">
-      <div className="w-full max-w-[1600px] mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
-        
-        {/* Brand Logo */}
-        <div className="flex items-center gap-3">
-          <div className="size-10 rounded-xl bg-gradient-to-br from-sky-500 via-indigo-600 to-purple-600 p-0.5 shadow-lg shadow-sky-500/30">
-            <div className="w-full h-full bg-[#090d16] rounded-[10px] flex items-center justify-center">
-              <Database className="w-5 h-5 text-sky-400" />
+    <header className="border-b border-[#1E2638] bg-[#0D121D]/90 backdrop-blur-md sticky top-0 z-50">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-16">
+          
+          {/* Logo Brand */}
+          <div className="flex items-center gap-3">
+            <div className="p-2 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-400">
+              <Database className="w-5 h-5" />
+            </div>
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="font-bold text-white tracking-tight text-base">DataHub Nexus AI</span>
+                <span className="px-1.5 py-0.5 rounded text-[10px] font-mono bg-slate-800 text-slate-300 border border-slate-700">v1.0</span>
+              </div>
+              <p className="text-[11px] text-slate-400 font-mono">Autonomous Metadata Engine for AI Agents</p>
             </div>
           </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <h1 className="text-xl font-black tracking-tight text-white font-sans">
-                DataHub <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-indigo-400 to-purple-400">Nexus AI</span>
-              </h1>
-              <span className="px-2 py-0.5 rounded-full bg-sky-500/10 text-sky-400 border border-sky-500/30 text-[10px] font-mono font-bold">v0.12.0</span>
-            </div>
-            <p className="text-[11px] text-slate-400 font-mono">Autonomous Metadata & Context Engine for AI Agents</p>
+
+          {/* Navigation Tabs */}
+          <nav className="flex items-center gap-1 bg-[#111622] p-1 rounded-xl border border-[#1E2638]">
+            {navItems.map((item) => {
+              const Icon = item.icon;
+              const isActive = activeTab === item.id;
+              return (
+                <button
+                  key={item.id}
+                  onClick={() => setActiveTab(item.id)}
+                  className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer ${
+                    isActive
+                      ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 shadow-sm'
+                      : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50'
+                  }`}
+                >
+                  <Icon className="w-4 h-4" />
+                  <span>{item.label}</span>
+                </button>
+              );
+            })}
+          </nav>
+
+          {/* Status Badge */}
+          <div className="hidden sm:flex items-center gap-2 font-mono text-xs text-slate-400">
+            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span>DataHub GMS Active</span>
           </div>
+
         </div>
-
-        {/* Navigation Tabs */}
-        <nav className="flex items-center gap-1.5 p-1 rounded-xl bg-slate-900/80 border border-slate-800 font-mono text-xs">
-          <button
-            onClick={() => setActiveTab('explorer')}
-            className={`px-4 py-2 rounded-lg font-bold transition-all flex items-center gap-2 cursor-pointer ${
-              activeTab === 'explorer' 
-                ? 'bg-sky-500 text-white shadow-lg shadow-sky-500/30' 
-                : 'text-slate-400 hover:text-white'
-            }`}
-          >
-            <Database className="w-3.5 h-3.5" />
-            <span>Metadata Explorer</span>
-          </button>
-
-          <button
-            onClick={() => setActiveTab('scanner')}
-            className={`px-4 py-2 rounded-lg font-bold transition-all flex items-center gap-2 cursor-pointer ${
-              activeTab === 'scanner' 
-                ? 'bg-sky-500 text-white shadow-lg shadow-sky-500/30' 
-                : 'text-slate-400 hover:text-white'
-            }`}
-          >
-            <ShieldCheck className="w-3.5 h-3.5" />
-            <span>PII Security Scanner</span>
-          </button>
-
-          <button
-            onClick={() => setActiveTab('lineage')}
-            className={`px-4 py-2 rounded-lg font-bold transition-all flex items-center gap-2 cursor-pointer ${
-              activeTab === 'lineage' 
-                ? 'bg-sky-500 text-white shadow-lg shadow-sky-500/30' 
-                : 'text-slate-400 hover:text-white'
-            }`}
-          >
-            <Layers className="w-3.5 h-3.5" />
-            <span>Lineage Graph</span>
-          </button>
-
-          <button
-            onClick={() => setActiveTab('copilot')}
-            className={`px-4 py-2 rounded-lg font-bold transition-all flex items-center gap-2 cursor-pointer ${
-              activeTab === 'copilot' 
-                ? 'bg-sky-500 text-white shadow-lg shadow-sky-500/30' 
-                : 'text-slate-400 hover:text-white'
-            }`}
-          >
-            <Cpu className="w-3.5 h-3.5" />
-            <span>AI Copilot</span>
-          </button>
-        </nav>
-
-        {/* Integration Status Badge */}
-        <div className="hidden lg:flex items-center gap-2 font-mono text-xs">
-          <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
-          <span className="text-emerald-400 font-bold">DataHub Context Engine Active</span>
-        </div>
-
       </div>
     </header>
   );
