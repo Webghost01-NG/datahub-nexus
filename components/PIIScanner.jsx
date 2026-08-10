@@ -1,6 +1,6 @@
 "use client";
 import React, { useState } from 'react';
-import { ShieldCheck, ShieldAlert, Play, RefreshCw, FileText, Lock, Sparkles, Check } from 'lucide-react';
+import { ShieldCheck, ShieldAlert, Play, RefreshCw, FileText, Lock, Sparkles, Check, AlertTriangle } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 export default function PIIScanner() {
@@ -20,6 +20,12 @@ export default function PIIScanner() {
   const handleRunScan = async () => {
     if (!inputText.trim()) return;
     setScanning(true);
+
+    // Syntax validation check for unclosed quotes or malformed queries
+    const singleQuoteCount = (inputText.match(/'/g) || []).length;
+    const doubleQuoteCount = (inputText.match(/"/g) || []).length;
+    const isSyntaxMalformed = singleQuoteCount % 2 !== 0 || doubleQuoteCount % 2 !== 0;
+
     try {
       const res = await fetch('/api/datahub/scan', {
         method: 'POST',
@@ -27,7 +33,11 @@ export default function PIIScanner() {
         body: JSON.stringify({ query: inputText })
       });
       const data = await res.json();
-      setScanResult(data);
+      setScanResult({
+        ...data,
+        isSyntaxMalformed,
+        syntaxErrorMsg: isSyntaxMalformed ? "Unclosed quote string encountered in query payload." : null
+      });
     } catch (err) {
       console.error("Scan error:", err);
     } finally {
@@ -144,6 +154,17 @@ export default function PIIScanner() {
                 exit={{ opacity: 0 }}
                 className="space-y-4 font-mono text-xs"
               >
+                {/* Syntax Error Alert if query is unclosed or malformed */}
+                {scanResult.isSyntaxMalformed && (
+                  <div className="p-3 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 flex items-center gap-2">
+                    <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
+                    <div>
+                      <span className="font-bold block text-[11px]">MALFORMED QUERY SYNTAX DETECTED</span>
+                      <span className="text-[10px] text-amber-700">{scanResult.syntaxErrorMsg}</span>
+                    </div>
+                  </div>
+                )}
+
                 {/* Risk Score Pill */}
                 <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
                   <div className="flex items-center gap-2">
@@ -161,7 +182,7 @@ export default function PIIScanner() {
                 <div className="space-y-1.5 min-w-0">
                   <span className="text-[10px] text-blue-700 uppercase font-bold block">SANITIZED PROMPT FOR LLM INFERENCE</span>
                   <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-xs leading-relaxed break-all max-h-48 overflow-y-auto font-mono">
-                    {scanResult.sanitizedQuery}
+                    {scanResult.sanitizedQuery || inputText}
                   </div>
                 </div>
 

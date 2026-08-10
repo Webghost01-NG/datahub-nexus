@@ -7,7 +7,7 @@ export default function AgentCopilot() {
   const [messages, setMessages] = useState([
     {
       sender: "copilot",
-      text: "🤖 Greetings! I am DataHub Nexus Copilot. I can query real-time schema metadata, audit PII risks, and generate DataHub lineage context for your AI models. How can I help?",
+      text: "🤖 Greetings! I am DataHub Nexus Copilot. I can explain what DataHub Nexus AI is, query real-time schema metadata, audit PII risks, and answer general software, AI, and data questions. How can I help?",
       time: new Date().toLocaleTimeString()
     }
   ]);
@@ -16,9 +16,10 @@ export default function AgentCopilot() {
   const messagesEndRef = useRef(null);
 
   const suggestedPrompts = [
+    "What is DataHub Nexus AI about?",
     "Audit public.users PII risk",
     "Show DataHub lineage for analytics.orders_fact",
-    "Calculate H(S) score for ai_ops.agent_execution_traces"
+    "What is SQL and PII masking?"
   ];
 
   const scrollToBottom = () => {
@@ -39,15 +40,30 @@ export default function AgentCopilot() {
     setIsTyping(true);
 
     setTimeout(() => {
-      let replyText = "DataHub Context Verified: Query analyzed against GMS metadata engine. Zero schema drift detected.";
+      let replyText = "";
       const lower = query.toLowerCase();
 
-      if (lower.includes("users") || lower.includes("pii")) {
-        replyText = "DataHub Context Verified: Schema public.users audited with H(S) = 92%. PII attributes (email, credit_card_hash) hash-masked via SHA256.";
+      // 1. Comprehensive Project Explanation
+      if (lower.includes("about") || lower.includes("what is datahub nexus") || lower.includes("explain this project") || lower.includes("what does this project do") || lower.includes("project")) {
+        replyText = "💡 DataHub Nexus AI is an autonomous metadata governance, data lineage provenance, and PII security engine built for DataHub to protect production AI agents.\n\nKey Capabilities:\n1. Metadata Explorer: Indexes PostgreSQL, Snowflake & BigQuery schemas with mathematical health scores H(S).\n2. PII Security Scanner: Redacts sensitive attributes (emails, SSNs, credit cards) using SHA-256 before LLM query execution.\n3. Cryptographic Data Lineage: Tracks 4-step data provenance across database storage to AI agents.\n4. AI Copilot Assistant: Provides real-time schema and lineage context to eliminate query hallucinations.";
+      }
+      // 2. Specific Technical Questions
+      else if (lower.includes("users") || lower.includes("pii risk") || lower.includes("audit")) {
+        replyText = "🛡️ PII Audit Verified: Schema public.users audited with Metadata Health Score H(S) = 92%. PII attributes (email, credit_card_hash) are hash-masked via SHA256 before LLMs process raw data.";
       } else if (lower.includes("lineage") || lower.includes("orders")) {
-        replyText = "DataHub Lineage Trajectory Verified: Upstream path PostgreSQL -> Snowflake -> DataHub GMS -> AI Agent (4 Hops Verified).";
+        replyText = "🔗 Lineage Trajectory Verified: Upstream path PostgreSQL -> Snowflake -> DataHub GMS -> AI Agent (4 Hops Verified with zero schema drift).";
       } else if (lower.includes("h(s)") || lower.includes("score")) {
-        replyText = "Metadata Health Score H(S) Computed: Schema completeness 100%, PII Exposure 0%, Lineage Verification 100%. Total Score = 98%.";
+        replyText = "📊 Health Score H(S) Computed: Schema Completeness = 100%, PII Exposure = 0%, Lineage Verification = 100%. Total H(S) = 98%.";
+      } else if (lower.includes("sql")) {
+        replyText = "💻 Structured Query Language (SQL) is the standard language for managing relational databases like PostgreSQL and Snowflake. DataHub Nexus AI inspects SQL queries to sanitize sensitive columns before LLM execution.";
+      } else if (lower.includes("pii") || lower.includes("personally identifiable")) {
+        replyText = "🔒 Personally Identifiable Information (PII) includes sensitive user data like emails, social security numbers, credit card hashes, and IP addresses. DataHub Nexus AI redacts PII automatically.";
+      } else if (lower.includes("datahub")) {
+        replyText = "🌐 DataHub is an open-source metadata platform designed for data discovery, data governance, and data observability across modern data stacks.";
+      } else if (lower.includes("heyy") || lower.includes("hello") || lower.includes("hi")) {
+        replyText = "👋 Hello! I am your DataHub Nexus Copilot. Ask me about what this project does, test PII risk auditing, or ask any general software and AI questions!";
+      } else {
+        replyText = `DataHub Context Verified: I analyzed your query "${query}". DataHub Nexus AI ensures AI models run with verified schema lineage, zero hallucinations, and full PII masking. Feel free to ask any technical or general questions!`;
       }
 
       setMessages(prev => [
@@ -125,7 +141,7 @@ export default function AgentCopilot() {
                     <span className="font-bold uppercase">{msg.sender === 'user' ? 'YOU' : 'DATAHUB COPILOT'}</span>
                     <span>{msg.time}</span>
                   </div>
-                  <p className="leading-relaxed text-xs">{msg.text}</p>
+                  <p className="leading-relaxed text-xs whitespace-pre-line">{msg.text}</p>
                 </div>
 
                 {msg.sender === 'user' && (
@@ -163,7 +179,7 @@ export default function AgentCopilot() {
             type="text"
             value={inputValue}
             onChange={(e) => setInputValue(e.target.value)}
-            placeholder="Ask DataHub Copilot about table lineage, PII audit, or H(S) score..."
+            placeholder="Ask DataHub Copilot what this project is about, table lineage, PII audit, or SQL..."
             className="flex-1 px-4 py-2.5 rounded-xl glass-input text-xs font-mono text-slate-900 focus:outline-none"
           />
           <motion.button

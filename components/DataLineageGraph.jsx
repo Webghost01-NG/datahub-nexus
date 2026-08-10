@@ -36,9 +36,17 @@ export default function DataLineageGraph() {
             </span>
           </div>
           <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">End-to-End Data Lineage Graph</h2>
-          <p className="text-xs text-slate-600">
-            Visualizes data flow from primary storage $\rightarrow$ DataHub GMS Engine $\rightarrow$ Consuming AI Agents.
-          </p>
+          
+          {/* Arrow Icons instead of raw LaTeX */}
+          <div className="flex items-center gap-2 text-xs text-slate-600 font-mono flex-wrap">
+            <span>Primary Storage</span>
+            <ArrowRight className="w-3.5 h-3.5 text-blue-600 inline shrink-0" />
+            <span>Snowflake Analytics</span>
+            <ArrowRight className="w-3.5 h-3.5 text-blue-600 inline shrink-0" />
+            <span className="font-bold text-blue-700">DataHub GMS Engine</span>
+            <ArrowRight className="w-3.5 h-3.5 text-blue-600 inline shrink-0" />
+            <span>AI Copilot Agent</span>
+          </div>
         </div>
 
         <div className="flex items-center gap-2 font-mono text-xs text-blue-700 bg-blue-50 px-3 py-2 rounded-lg border border-blue-200 shrink-0 font-bold">
@@ -50,8 +58,11 @@ export default function DataLineageGraph() {
       {/* Interactive Visual Graph Canvas */}
       <div className="theme-card p-5 sm:p-8 space-y-6 sm:space-y-8 border-blue-200 min-w-0 overflow-hidden">
         
-        <div className="text-[11px] sm:text-xs font-mono font-bold text-slate-500 uppercase tracking-wider">
-          LIVE PIPELINE TRAJECTORY (TAP NODE TO INSPECT)
+        <div className="flex items-center justify-between">
+          <div className="text-[11px] sm:text-xs font-mono font-bold text-slate-500 uppercase tracking-wider">
+            LIVE PIPELINE TRAJECTORY (TAP NODE TO INSPECT)
+          </div>
+          <span className="text-[10px] text-blue-700 font-mono font-bold">DataHub GMS Trajectory Active</span>
         </div>
 
         {/* Node Pipeline Flow */}
