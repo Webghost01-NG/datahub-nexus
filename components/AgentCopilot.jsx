@@ -1,75 +1,185 @@
 "use client";
-import React, { useState } from 'react';
-import { Cpu, Send, Bot, User, Sparkles, Check, Terminal } from 'lucide-react';
+import React, { useState, useRef, useEffect } from 'react';
+import { Bot, Send, User, Sparkles, Database, ShieldCheck, CheckCircle2 } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
 
 export default function AgentCopilot() {
   const [messages, setMessages] = useState([
     {
-      sender: 'bot',
-      text: '🤖 Greetings! I am DataHub Nexus Copilot. I can query real-time schema metadata, audit PII risks, and generate DataHub lineage context for your AI models. How can I help?'
+      sender: "copilot",
+      text: "🤖 Greetings! I am DataHub Nexus Copilot. I can query real-time schema metadata, audit PII risks, and generate DataHub lineage context for your AI models. How can I help?",
+      time: new Date().toLocaleTimeString()
     }
   ]);
-  const [inputMsg, setInputMsg] = useState('');
+  const [inputValue, setInputValue] = useState("");
+  const [isTyping, setIsTyping] = useState(false);
+  const messagesEndRef = useRef(null);
 
-  const handleSendMessage = () => {
-    if (!inputMsg.trim()) return;
+  const suggestedPrompts = [
+    "Audit public.users PII risk",
+    "Show DataHub lineage for analytics.orders_fact",
+    "Calculate H(S) score for ai_ops.agent_execution_traces"
+  ];
 
-    const userText = inputMsg;
-    setMessages(prev => [...prev, { sender: 'user', text: userText }]);
-    setInputMsg('');
+  const scrollToBottom = () => {
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  useEffect(() => {
+    scrollToBottom();
+  }, [messages, isTyping]);
+
+  const handleSendMessage = (customQuery = null) => {
+    const query = customQuery || inputValue;
+    if (!query.trim()) return;
+
+    const userMsg = { sender: "user", text: query, time: new Date().toLocaleTimeString() };
+    setMessages(prev => [...prev, userMsg]);
+    if (!customQuery) setInputValue("");
+    setIsTyping(true);
 
     setTimeout(() => {
-      let botResponse = "DataHub Context Verified: Schema public.users audited with H(S) = 92%. PII attributes hash-masked via SHA256.";
-      if (userText.toLowerCase().includes("lineage")) {
-        botResponse = "Data Lineage Trace: PostgreSQL Production Core -> public.users -> analytics.orders_fact -> DataHub Engine -> Rebalance AI Agent.";
-      } else if (userText.toLowerCase().includes("audit") || userText.toLowerCase().includes("gdpr")) {
-        botResponse = "GDPR Audit Status: 2 sensitive columns detected (email, credit_card_hash). Automatic redactions enabled.";
+      let replyText = "DataHub Context Verified: Query analyzed against GMS metadata engine. Zero schema drift detected.";
+      const lower = query.toLowerCase();
+
+      if (lower.includes("users") || lower.includes("pii")) {
+        replyText = "DataHub Context Verified: Schema public.users audited with H(S) = 92%. PII attributes (email, credit_card_hash) hash-masked via SHA256.";
+      } else if (lower.includes("lineage") || lower.includes("orders")) {
+        replyText = "DataHub Lineage Trajectory Verified: Upstream path PostgreSQL -> Snowflake -> DataHub GMS -> AI Agent (4 Hops Verified).";
+      } else if (lower.includes("h(s)") || lower.includes("score")) {
+        replyText = "Metadata Health Score H(S) Computed: Schema completeness 100%, PII Exposure 0%, Lineage Verification 100%. Total Score = 98%.";
       }
 
-      setMessages(prev => [...prev, { sender: 'bot', text: botResponse }]);
-    }, 600);
+      setMessages(prev => [
+        ...prev,
+        { sender: "copilot", text: replyText, time: new Date().toLocaleTimeString() }
+      ]);
+      setIsTyping(false);
+    }, 800);
   };
 
   return (
-    <div className="space-y-8 font-sans">
-      <div className="theme-card p-6 space-y-4">
-        <div className="flex items-center gap-2 border-b border-slate-800 pb-4">
-          <Cpu className="w-5 h-5 text-sky-400" />
-          <h2 className="text-xl font-bold text-white">Context-Aware AI Copilot Console</h2>
+    <div className="space-y-6 font-sans">
+      
+      {/* Header Banner */}
+      <div className="theme-card p-5 sm:p-6 bg-gradient-to-r from-[#0E1A33] via-[#112247] to-[#0A1224] border-blue-500/30 space-y-3">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div className="space-y-1">
+            <span className="px-2.5 py-1 rounded powder-badge text-xs font-mono font-bold uppercase inline-flex items-center gap-1.5">
+              <Bot className="w-3.5 h-3.5 text-blue-300" />
+              Context-Aware AI Assistant
+            </span>
+            <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">AI Governance & Metadata Copilot</h2>
+          </div>
+
+          <span className="px-3 py-1 rounded-full powder-badge text-xs font-mono font-bold shrink-0 flex items-center gap-1.5">
+            <CheckCircle2 className="w-3.5 h-3.5 text-blue-300" />
+            Live LLM Context Active
+          </span>
         </div>
 
-        <div className="h-96 overflow-y-auto space-y-3 p-4 rounded-xl bg-slate-900/90 border border-slate-800 font-mono text-xs">
-          {messages.map((m, idx) => (
-            <div key={idx} className={`flex items-start gap-2.5 ${m.sender === 'user' ? 'justify-end' : 'justify-start'}`}>
-              {m.sender === 'bot' && <Bot className="w-4 h-4 text-sky-400 mt-1 shrink-0" />}
-              <div className={`p-3.5 rounded-xl max-w-xl leading-relaxed ${
-                m.sender === 'user' ? 'bg-sky-600 text-white' : 'bg-slate-800 text-slate-200 border border-slate-700'
-              }`}>
-                {m.text}
-              </div>
-              {m.sender === 'user' && <User className="w-4 h-4 text-slate-400 mt-1 shrink-0" />}
-            </div>
+        {/* 1-Click Suggested Prompt Chips */}
+        <div className="pt-2 border-t border-blue-900/40 flex flex-wrap items-center gap-2">
+          <span className="text-[11px] font-mono text-blue-200/80 font-bold uppercase">SUGGESTED PROMPTS:</span>
+          {suggestedPrompts.map((prompt, idx) => (
+            <motion.button
+              key={idx}
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.97 }}
+              onClick={() => handleSendMessage(prompt)}
+              className="px-2.5 py-1 rounded-md bg-blue-950/80 hover:bg-blue-900/60 text-blue-200 border border-blue-800 text-[11px] font-mono transition-all cursor-pointer flex items-center gap-1"
+            >
+              <Sparkles className="w-3 h-3 text-blue-300" />
+              <span>{prompt}</span>
+            </motion.button>
           ))}
         </div>
+      </div>
 
-        <div className="flex gap-2 font-mono">
+      {/* Chat Container */}
+      <div className="theme-card p-5 space-y-4 border-blue-500/30">
+        
+        {/* Messages List */}
+        <div className="h-80 sm:h-96 overflow-y-auto space-y-4 pr-1 font-mono text-xs">
+          <AnimatePresence>
+            {messages.map((msg, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.3 }}
+                className={`flex gap-3 ${msg.sender === 'user' ? 'justify-end' : 'justify-start'}`}
+              >
+                {msg.sender === 'copilot' && (
+                  <div className="w-7 h-7 rounded-lg bg-blue-600/20 border border-blue-400/40 text-blue-300 flex items-center justify-center shrink-0 mt-0.5">
+                    <Bot className="w-4 h-4" />
+                  </div>
+                )}
+
+                <div className={`max-w-xl p-3.5 rounded-xl space-y-1 ${
+                  msg.sender === 'user'
+                    ? 'bg-blue-600 text-white rounded-br-none'
+                    : 'bg-[#081020] border border-blue-900/60 text-blue-100 rounded-bl-none'
+                }`}>
+                  <div className="flex items-center justify-between gap-4 text-[10px] opacity-80">
+                    <span className="font-bold uppercase">{msg.sender === 'user' ? 'YOU' : 'DATAHUB COPILOT'}</span>
+                    <span>{msg.time}</span>
+                  </div>
+                  <p className="leading-relaxed text-xs">{msg.text}</p>
+                </div>
+
+                {msg.sender === 'user' && (
+                  <div className="w-7 h-7 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 flex items-center justify-center shrink-0 mt-0.5">
+                    <User className="w-4 h-4" />
+                  </div>
+                )}
+              </motion.div>
+            ))}
+          </AnimatePresence>
+
+          {isTyping && (
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex gap-3 justify-start">
+              <div className="w-7 h-7 rounded-lg bg-blue-600/20 border border-blue-400/40 text-blue-300 flex items-center justify-center shrink-0">
+                <Bot className="w-4 h-4" />
+              </div>
+              <div className="p-3 rounded-xl bg-[#081020] border border-blue-900/60 text-blue-300 text-xs font-mono animate-pulse">
+                DataHub GMS querying metadata aspect...
+              </div>
+            </motion.div>
+          )}
+
+          <div ref={messagesEndRef} />
+        </div>
+
+        {/* Input Bar */}
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            handleSendMessage();
+          }}
+          className="flex gap-2 pt-2 border-t border-blue-900/50"
+        >
           <input
             type="text"
-            value={inputMsg}
-            onChange={(e) => setInputMsg(e.target.value)}
-            onKeyDown={(e) => e.key === 'Enter' && handleSendMessage()}
-            placeholder="Ask Copilot (e.g., Audit public.users schema, show lineage)..."
-            className="flex-1 p-3.5 rounded-xl bg-slate-900 border border-sky-500/30 text-xs text-white focus:outline-none focus:border-sky-400"
+            value={inputValue}
+            onChange={(e) => setInputValue(e.target.value)}
+            placeholder="Ask DataHub Copilot about table lineage, PII audit, or H(S) score..."
+            className="flex-1 px-4 py-2.5 rounded-xl glass-input text-xs font-mono text-white focus:outline-none"
           />
-          <button
-            onClick={handleSendMessage}
-            className="px-6 py-3.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5"
+          <motion.button
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            type="submit"
+            disabled={!inputValue.trim()}
+            className="px-4 py-2.5 rounded-xl royal-btn text-white font-mono font-bold text-xs flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
           >
-            <Send className="w-4 h-4" />
+            <Send className="w-3.5 h-3.5" />
             <span>Send</span>
-          </button>
-        </div>
+          </motion.button>
+        </form>
+
       </div>
+
     </div>
   );
 }
