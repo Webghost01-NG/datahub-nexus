@@ -13,8 +13,8 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className="dark">
-      <body className="bg-[#0A0D14] text-slate-100 font-sans antialiased min-h-screen">
+    <html lang="en">
+      <body className="bg-[#F8FAFC] text-slate-900 font-sans antialiased min-h-screen">
         {children}
       </body>
     </html>
