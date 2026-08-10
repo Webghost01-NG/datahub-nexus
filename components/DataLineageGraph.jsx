@@ -24,11 +24,11 @@ export default function DataLineageGraph() {
   }, []);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 w-full max-w-full overflow-hidden">
       
       {/* Header Info Banner */}
-      <div className="theme-card p-5 sm:p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-blue-200 bg-gradient-to-r from-white via-blue-50/50 to-white">
-        <div className="space-y-2">
+      <div className="theme-card p-5 sm:p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-blue-200 bg-gradient-to-r from-white via-blue-50/50 to-white min-w-0">
+        <div className="space-y-2 min-w-0">
           <div className="flex items-center gap-2">
             <span className="px-2.5 py-1 rounded powder-badge text-xs font-mono font-bold uppercase flex items-center gap-1.5">
               <GitFork className="w-3.5 h-3.5 text-blue-600" />
@@ -48,14 +48,14 @@ export default function DataLineageGraph() {
       </div>
 
       {/* Interactive Visual Graph Canvas */}
-      <div className="theme-card p-5 sm:p-8 space-y-6 sm:space-y-8 border-blue-200">
+      <div className="theme-card p-5 sm:p-8 space-y-6 sm:space-y-8 border-blue-200 min-w-0 overflow-hidden">
         
         <div className="text-[11px] sm:text-xs font-mono font-bold text-slate-500 uppercase tracking-wider">
           LIVE PIPELINE TRAJECTORY (TAP NODE TO INSPECT)
         </div>
 
         {/* Node Pipeline Flow */}
-        <div className="flex flex-col md:flex-row md:grid md:grid-cols-4 gap-4 items-center">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-4 items-center min-w-0">
           {nodes.map((node, index) => {
             const isSelected = selectedNode?.id === node.id;
             return (
@@ -63,13 +63,13 @@ export default function DataLineageGraph() {
                 {/* Node Card */}
                 <div
                   onClick={() => setSelectedNode(node)}
-                  className={`w-full p-4 sm:p-5 rounded-xl cursor-pointer transition-all border ${
+                  className={`w-full p-4 sm:p-5 rounded-xl cursor-pointer transition-all border min-w-0 overflow-hidden ${
                     isSelected
                       ? 'bg-blue-50/70 border-blue-600 shadow-md shadow-blue-500/10'
                       : 'bg-slate-50 border-slate-200 hover:border-blue-400'
                   }`}
                 >
-                  <div className="space-y-2.5">
+                  <div className="space-y-2.5 min-w-0">
                     <div className="flex items-center justify-between">
                       <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-200 text-slate-700 font-bold">
                         STEP {index + 1}
@@ -77,28 +77,23 @@ export default function DataLineageGraph() {
                       <span className={`w-2.5 h-2.5 rounded-full ${node.status === 'ACTIVE_LINEAGE' ? 'bg-blue-600 animate-pulse' : 'bg-blue-500'}`}></span>
                     </div>
 
-                    <div className="space-y-1">
+                    <div className="space-y-1 min-w-0">
                       <h4 className="font-bold text-xs sm:text-sm text-slate-900 truncate">{node.name}</h4>
                       <p className="text-[10px] sm:text-[11px] text-slate-500 font-mono truncate">{node.layer}</p>
                     </div>
 
-                    <div className="pt-2 border-t border-slate-200 flex items-center justify-between text-[10px] font-mono text-slate-600">
-                      <span className="truncate max-w-[90px]">{node.platform}</span>
+                    <div className="pt-2 border-t border-slate-200 flex items-center justify-between text-[10px] font-mono text-slate-600 min-w-0">
+                      <span className="truncate max-w-[80px]">{node.platform}</span>
                       <span className="text-blue-700 font-bold shrink-0 ml-1">{node.status}</span>
                     </div>
                   </div>
                 </div>
 
-                {/* Arrow connector between nodes */}
+                {/* Arrow connector between nodes on mobile */}
                 {index < nodes.length - 1 && (
-                  <>
-                    <div className="flex md:hidden justify-center my-1 text-blue-600">
-                      <ArrowDown className="w-5 h-5 animate-pulse" />
-                    </div>
-                    <div className="hidden md:flex justify-center text-blue-600">
-                      <ArrowRight className="w-5 h-5 animate-pulse" />
-                    </div>
-                  </>
+                  <div className="flex md:hidden justify-center my-1 text-blue-600">
+                    <ArrowDown className="w-5 h-5 animate-pulse" />
+                  </div>
                 )}
               </React.Fragment>
             );
@@ -109,22 +104,22 @@ export default function DataLineageGraph() {
 
       {/* Selected Node Inspector Drawer */}
       {selectedNode && (
-        <div className="theme-card p-5 sm:p-6 space-y-4 font-mono text-xs border-blue-200">
-          <div className="flex items-center justify-between border-b border-slate-200 pb-3">
-            <div>
+        <div className="theme-card p-5 sm:p-6 space-y-4 font-mono text-xs border-blue-200 min-w-0 overflow-hidden">
+          <div className="flex items-center justify-between border-b border-slate-200 pb-3 min-w-0">
+            <div className="min-w-0 pr-2">
               <span className="text-[10px] text-blue-700 font-bold uppercase">SELECTED NODE ASPECT INSPECTOR</span>
-              <h3 className="text-sm sm:text-base font-bold text-slate-900">{selectedNode.name}</h3>
+              <h3 className="text-sm sm:text-base font-bold text-slate-900 truncate">{selectedNode.name}</h3>
             </div>
-            <span className="px-2 py-1 rounded bg-slate-100 text-slate-700 text-[10px] sm:text-[11px] border border-slate-200">{selectedNode.type}</span>
+            <span className="px-2 py-1 rounded bg-slate-100 text-slate-700 text-[10px] sm:text-[11px] border border-slate-200 shrink-0">{selectedNode.type}</span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-            <div className="p-3.5 sm:p-4 rounded-lg bg-slate-50 border border-slate-200 space-y-1.5 min-w-0">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs min-w-0">
+            <div className="p-3.5 sm:p-4 rounded-lg bg-slate-50 border border-slate-200 space-y-1.5 min-w-0 overflow-hidden">
               <span className="text-[10px] text-slate-500 uppercase font-bold block">DATAHUB GMS URN ASPECT</span>
               <p className="text-blue-700 font-bold break-all text-[11px]">{selectedNode.urn}</p>
             </div>
 
-            <div className="p-3.5 sm:p-4 rounded-lg bg-slate-50 border border-slate-200 space-y-1.5 min-w-0">
+            <div className="p-3.5 sm:p-4 rounded-lg bg-slate-50 border border-slate-200 space-y-1.5 min-w-0 overflow-hidden">
               <span className="text-[10px] text-slate-500 uppercase font-bold block">GOVERNANCE DESCRIPTION</span>
               <p className="text-slate-700 text-[11px]">{selectedNode.desc}</p>
             </div>
